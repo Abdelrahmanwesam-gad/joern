@@ -1,0 +1,14 @@
+name: acct2-fmt
+on: { push: { branches: [acct2-fmt] } }
+permissions: { contents: read }
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: sbt/setup-sbt@v1
+      - run: sbt "kotlin2cpg/scalafmt ; kotlin2cpg/Test/scalafmt" && echo FMTDIFF-BEGIN && git diff && echo FMTDIFF-END
